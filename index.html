@@ -1,0 +1,1078 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PostDNA | تحليل الحمض النووي للمنشورات وكشف التلاعب</title>
+  <meta name="description" content="تطبيق ذكي يمنح المستخدم القدرة على تحليل الحمض النووي لأي منشور، وكشف أساليب التلاعب العاطفي، والاطلاع على الزوايا المخفية التي تحجبها الخوارزميات." />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Cairo (Arabic) & Plus Jakarta Sans + Inter (English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#090B10',
+            surface: '#111520',
+            surfaceLight: '#181E2E',
+            indigoAccent: '#6366F1',
+            violetAccent: '#8B5CF6',
+            emeraldAccent: '#10B981',
+            cyanAccent: '#06B6D4',
+            amberAccent: '#F59E0B',
+            roseAccent: '#F43F5E',
+          },
+          fontFamily: {
+            arabic: ['Cairo', 'sans-serif'],
+            english: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            'glow-indigo': '0 0 40px -10px rgba(99, 102, 241, 0.45)',
+            'glow-cyan': '0 0 35px -10px rgba(6, 182, 212, 0.35)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #090B10;
+    }
+
+    html[dir="rtl"] body {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    html[dir="ltr"] body {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    /* Subtle grid background */
+    .bg-grid-pattern {
+      background-size: 44px 44px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+
+    /* Glassmorphism panels */
+    .glass-card {
+      background: rgba(17, 21, 32, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-card-hover {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .glass-card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(99, 102, 241, 0.45);
+      box-shadow: 0 20px 40px -15px rgba(99, 102, 241, 0.22);
+    }
+
+    /* Animated DNA Helix Pulse */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090B10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E2538;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #6366F1;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-slate-100 antialiased selection:bg-indigoAccent selection:text-white overflow-x-hidden">
+
+  <!-- Ambient Background Glows -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute -top-40 start-1/4 w-[500px] h-[500px] bg-indigoAccent/15 rounded-full blur-[130px]"></div>
+    <div class="absolute top-1/3 -end-24 w-[420px] h-[420px] bg-cyanAccent/10 rounded-full blur-[120px]"></div>
+    <div class="absolute bottom-0 start-10 w-[380px] h-[380px] bg-violetAccent/10 rounded-full blur-[120px]"></div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-obsidian/80 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigoAccent via-violetAccent to-cyanAccent p-[1.5px] shadow-glow-indigo">
+          <div class="w-full h-full bg-obsidian rounded-[10px] flex items-center justify-center">
+            <!-- Custom DNA / Lens SVG Icon -->
+            <svg class="w-5 h-5 text-indigo-400 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 15c6.667-6 13.333 0 20-6"/>
+              <path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/>
+              <path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/>
+              <path d="m17 6-2.5-2.5"/>
+              <path d="m14 8-1-1"/>
+              <path d="m7 18 2.5 2.5"/>
+              <path d="m3.5 14.5.5.5"/>
+              <path d="m20 9 .5.5"/>
+              <path d="m6.5 12.5 1 1"/>
+              <path d="m16.5 10.5 1 1"/>
+              <path d="m10 16 1.5 1.5"/>
+            </svg>
+          </div>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-lg font-extrabold tracking-tight text-white leading-none">PostDNA</span>
+          <span class="text-[11px] text-cyan-400 font-medium mt-0.5" data-i18n="brandTag">الذكاء التحليلي للمحتوى</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#features" class="hover:text-white transition-colors" data-i18n="navFeatures">المميزات والخدمات</a>
+        <a href="#showcase" class="hover:text-white transition-colors" data-i18n="navShowcase">معاينة البطاقات</a>
+        <a href="#how-it-works" class="hover:text-white transition-colors" data-i18n="navHowItWorks">كيف يعمل</a>
+        <a href="#download" class="hover:text-white transition-colors" data-i18n="navDownload">تحميل التطبيق</a>
+      </nav>
+
+      <!-- Actions: Language Switcher & Launch Web App -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- Auto-detected Language Toggle -->
+        <button id="langToggleBtn" type="button" aria-label="Switch Language" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition-all cursor-pointer">
+          <svg class="w-4 h-4 text-cyan-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            <path d="M2 12h20"/>
+          </svg>
+          <span id="langToggleLabel">English</span>
+        </button>
+
+        <a href="#download" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-indigoAccent to-violetAccent hover:opacity-95 text-white shadow-glow-indigo transition-all">
+          <span data-i18n="navCta">احصل على التطبيق</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- HERO SECTION -->
+    <section class="relative bg-grid-pattern pt-12 pb-20 sm:pt-16 sm:pb-28 border-b border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          
+          <!-- Hero Copy Column -->
+          <div class="lg:col-span-7 text-center lg:text-start space-y-6">
+            <!-- Device Language Auto-Badge -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigoAccent/10 border border-indigoAccent/30 text-indigo-300 text-xs sm:text-sm font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emeraldAccent animate-pulse"></span>
+              <span data-i18n="heroBadge">مدعوم بالذكاء الاصطناعي لكشف ما وراء السطور</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-[3.35rem] font-black text-white leading-[1.2] tracking-tight">
+              <span data-i18n="heroTitleLine1">اكتشف الحمض النووي لأي منشور..</span>
+              <span class="block mt-2 bg-gradient-to-r from-indigo-400 via-cyan-300 to-emerald-400 bg-clip-text text-transparent" data-i18n="heroTitleLine2">
+                واكشف ما تحجبه الخوارزميات
+              </span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0" data-i18n="heroDescription">
+              تطبيق ذكي يمنح المستخدم القدرة على تحليل الحمض النووي لأي منشور، وكشف أساليب التلاعب العاطفي، والاطلاع على الزوايا المخفية التي تحجبها الخوارزميات، ثم مشاركة هذه النتائج كبطاقات بصرية احترافية.
+            </p>
+
+            <!-- Store Download Buttons (App Store + Google Play + Web App) -->
+            <div id="download" class="pt-2 flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3.5">
+              <!-- Apple App Store Badge Button -->
+              <button type="button" onclick="openStoreToast('App Store')" class="w-full sm:w-auto flex items-center justify-center sm:justify-start gap-3.5 px-5 py-3.5 rounded-2xl bg-white text-obsidian hover:bg-slate-100 font-bold transition-all shadow-lg hover:scale-[1.02] active:scale-[0.99] cursor-pointer">
+                <svg class="w-7 h-7 fill-current shrink-0" viewBox="0 0 24 24">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.85-1.02 2.96 1.07.08 2.17-.53 2.84-1.34z"/>
+                </svg>
+                <div class="text-start leading-tight">
+                  <div class="text-[10px] uppercase tracking-wider text-slate-600 font-semibold" data-i18n="appStoreSub">حمّله من</div>
+                  <div class="text-base font-extrabold">App Store</div>
+                </div>
+              </button>
+
+              <!-- Google Play Badge Button -->
+              <button type="button" onclick="openStoreToast('Google Play')" class="w-full sm:w-auto flex items-center justify-center sm:justify-start gap-3.5 px-5 py-3.5 rounded-2xl bg-surfaceLight hover:bg-slate-800 text-white border border-white/15 font-bold transition-all shadow-lg hover:scale-[1.02] active:scale-[0.99] cursor-pointer">
+                <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24">
+                  <path fill="#4285F4" d="M3.61 1.814L13.793 12 3.61 22.186a1.99 1.99 0 0 1-.486-1.31V3.124c0-.51.19-.97.486-1.31z"/>
+                  <path fill="#34A853" d="M17.207 8.586L13.793 12l3.414 3.414 3.848-2.198c.87-.497.87-1.935 0-2.432l-3.848-2.198z"/>
+                  <path fill="#FBBC05" d="M3.61 22.186L13.793 12l3.414 3.414-11.96 6.835c-.627.358-1.25.276-1.637-.063z"/>
+                  <path fill="#EA4335" d="M17.207 8.586L5.247 1.751c-.387-.339-1.01-.421-1.637-.063L13.793 12l3.414-3.414z"/>
+                </svg>
+                <div class="text-start leading-tight">
+                  <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold" data-i18n="googlePlaySub">متوفر على</div>
+                  <div class="text-base font-extrabold">Google Play</div>
+                </div>
+              </button>
+
+              <!-- Direct Web App Launch Button -->
+              <a href="#showcase" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-indigoAccent/15 hover:bg-indigoAccent/25 text-indigo-300 border border-indigoAccent/35 font-bold transition-all">
+                <span data-i18n="tryWebCta">جرّب التحليل الحي</span>
+                <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </a>
+            </div>
+
+            <!-- Trust Metrics Strip -->
+            <div class="pt-4 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 border-t border-white/10">
+              <div>
+                <div class="text-xl sm:text-2xl font-extrabold text-white">+40</div>
+                <div class="text-xs text-slate-400" data-i18n="metric1">مؤشر تلاعب نفسي</div>
+              </div>
+              <div>
+                <div class="text-xl sm:text-2xl font-extrabold text-cyan-400">3 ثوانٍ</div>
+                <div class="text-xs text-slate-400" data-i18n="metric2">سرعة الفحص العميق</div>
+              </div>
+              <div>
+                <div class="text-xl sm:text-2xl font-extrabold text-emerald-400">HD</div>
+                <div class="text-xs text-slate-400" data-i18n="metric3">بطاقات مشاركة بصرية</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Interactive Visual Card Mockup Column -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="relative w-full max-w-[390px] animate-float">
+              <!-- Outer Glow Ring -->
+              <div class="absolute -inset-1 rounded-[2.2rem] bg-gradient-to-tr from-indigoAccent via-cyanAccent to-emeraldAccent opacity-40 blur-lg"></div>
+              
+              <!-- Smartphone / Analysis Card Frame -->
+              <div class="relative rounded-[2rem] bg-[#0E121D] border border-white/15 p-5 shadow-2xl space-y-4">
+                <!-- Top App Bar Inside Mockup -->
+                <div class="flex items-center justify-between pb-3 border-b border-white/10">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-roseAccent"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-amberAccent"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emeraldAccent"></span>
+                  </div>
+                  <span class="text-[11px] font-mono text-slate-400 tracking-wider">POST-DNA SCAN #849</span>
+                  <span class="px-2 py-0.5 rounded-md bg-emeraldAccent/15 text-emerald-400 text-[10px] font-bold" data-i18n="mockVerified">مكتمل</span>
+                </div>
+
+                <!-- Sample Post Snippet -->
+                <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2">
+                  <div class="flex items-center justify-between text-xs text-slate-400">
+                    <span class="font-semibold text-slate-200" data-i18n="mockSource">@viral_pulse • منشور رائج</span>
+                    <span class="text-[11px] text-amber-400 font-semibold" data-i18n="mockAlert">⚠️ استثارة عاطفية</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="mockPostText">
+                    "الجميع يخفي عنك الحقيقة الكاملة! إذا لم تشارك هذا الخبر الآن فستفوتك الفرصة الأخيرة قبل الحذف..."
+                  </p>
+                </div>
+
+                <!-- DNA Breakdown Meters -->
+                <div class="space-y-3">
+                  <div>
+                    <div class="flex justify-between text-xs font-bold mb-1">
+                      <span class="text-rose-400" data-i18n="mockGauge1Label">مؤشر التلاعب العاطفي (FOMO / خوف)</span>
+                      <span class="text-white">88%</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                      <div class="h-full bg-gradient-to-r from-amberAccent to-roseAccent rounded-full" style="width: 88%"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-xs font-bold mb-1">
+                      <span class="text-cyan-400" data-i18n="mockGauge2Label">تحيّز الخوارزمية للانتشار السريع</span>
+                      <span class="text-white">76%</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                      <div class="h-full bg-gradient-to-r from-indigoAccent to-cyanAccent rounded-full" style="width: 76%"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Hidden Blind Spot Box -->
+                <div class="p-3.5 rounded-2xl bg-indigoAccent/10 border border-indigoAccent/30 space-y-1.5">
+                  <div class="flex items-center gap-1.5 text-xs font-extrabold text-indigo-300">
+                    <svg class="w-4 h-4 text-cyan-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                      <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                    <span data-i18n="mockBlindSpotTitle">الزاوية المخفية التي حجبتها الخوارزمية:</span>
+                  </div>
+                  <p class="text-xs text-slate-300 leading-relaxed" data-i18n="mockBlindSpotDesc">
+                    المنشور يقتطع السياق الإحصائي الرسمي ويركّز على الاستعجال لرفع التعليقات، متجاهلاً 3 مصادر مستقلة تنفي الادعاء.
+                  </p>
+                </div>
+
+                <!-- Card Share Preview Footer -->
+                <div class="pt-1 flex items-center justify-between">
+                  <span class="text-[11px] text-slate-400" data-i18n="mockCardReady">جاهز للتصدير كبطاقة بصرية</span>
+                  <a href="#showcase" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-white transition-colors">
+                    <svg class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+                      <polyline points="16 6 12 2 8 6"/>
+                      <line x1="12" y1="2" x2="12" y2="15"/>
+                    </svg>
+                    <span data-i18n="mockShareBtn">معاينة البطاقة</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE SERVICES & FEATURES SECTION -->
+    <section id="features" class="py-20 sm:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+          <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-cyan-400" data-i18n="featuresKicker">قدرات التطبيق الأساسية</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white" data-i18n="featuresTitle">
+            أربع طبقات ذكية لفهم أي محتوى رقمي بوضوح تام
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base leading-relaxed" data-i18n="featuresSubtitle">
+            بدلاً من التفاعل العفوي مع المنشورات المضللة أو المستفزة، يمنحك PostDNA رؤية تحليلية عميقة في ثوانٍ معدودة.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Feature 1: Post DNA Analysis -->
+          <div class="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-2xl bg-indigoAccent/15 border border-indigoAccent/30 flex items-center justify-center text-indigo-400">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 15c6.667-6 13.333 0 20-6"/>
+                  <path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/>
+                  <path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/>
+                  <path d="m17 6-2.5-2.5"/>
+                  <path d="m7 18 2.5 2.5"/>
+                </svg>
+              </div>
+              <h3 class="text-lg font-extrabold text-white" data-i18n="feat1Title">تحليل الحمض النووي للمنشور</h3>
+              <p class="text-sm text-slate-400 leading-relaxed" data-i18n="feat1Desc">
+                تفكيك بنية المنشور اللغوية والمنطقية لمعرفة الهدف الحقيقي وراء كتابته: هل هو إخباري، تسويقي خفي، أم مصمم لإثارة الجدل؟
+              </p>
+            </div>
+            <div class="pt-3 border-t border-white/10 text-xs font-semibold text-indigo-300" data-i18n="feat1Tag">
+              تشريح النية والسياق
+            </div>
+          </div>
+
+          <!-- Feature 2: Emotional Manipulation Detection -->
+          <div class="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-2xl bg-roseAccent/15 border border-roseAccent/30 flex items-center justify-center text-rose-400">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="M12 8v4"/>
+                  <path d="M12 16h.01"/>
+                </svg>
+              </div>
+              <h3 class="text-lg font-extrabold text-white" data-i18n="feat2Title">كشف أساليب التلاعب العاطفي</h3>
+              <p class="text-sm text-slate-400 leading-relaxed" data-i18n="feat2Desc">
+                رصد دقيق للمغالطات المنطقية، والتهويل، واستغلال الخوف أو الغضب (Rage Bait) والتلاعب بالمشاعر لدفعك للتفاعل أو الشراء.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-white/10 text-xs font-semibold text-rose-300" data-i18n="feat2Tag">
+              حماية الوعي من الاستدراج
+            </div>
+          </div>
+
+          <!-- Feature 3: Algorithmic Blind Spots -->
+          <div class="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-2xl bg-cyanAccent/15 border border-cyanAccent/30 flex items-center justify-center text-cyan-400">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                  <path d="m3 3 18 18"/>
+                </svg>
+              </div>
+              <h3 class="text-lg font-extrabold text-white" data-i18n="feat3Title">الزوايا المخفية عن الخوارزميات</h3>
+              <p class="text-sm text-slate-400 leading-relaxed" data-i18n="feat3Desc">
+                كسر فقاعة التصفح التي تحاصرك برأي واحد، وعرض الحقائق المفقودة، ووجهات النظر البديلة التي تحجبها خوارزميات المنصات.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-white/10 text-xs font-semibold text-cyan-300" data-i18n="feat3Tag">
+              رؤية الصورة الكاملة 360°
+            </div>
+          </div>
+
+          <!-- Feature 4: Pro Shareable Visual Cards -->
+          <div class="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-2xl bg-emeraldAccent/15 border border-emeraldAccent/30 flex items-center justify-center text-emerald-400">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="18" height="18" rx="4"/>
+                  <path d="M7 14l3-3 4 4 3-3"/>
+                  <circle cx="8.5" cy="8.5" r="1.5"/>
+                </svg>
+              </div>
+              <h3 class="text-lg font-extrabold text-white" data-i18n="feat4Title">بطاقات بصرية احترافية للمشاركة</h3>
+              <p class="text-sm text-slate-400 leading-relaxed" data-i18n="feat4Desc">
+                تحويل خلاصة التحليل إلى بطاقة تصميمية أنيقة وجاهزة للمشاركة الفورية في الردود أو القصص (Stories) لإثراء النقاش بالأدلة.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-white/10 text-xs font-semibold text-emerald-300" data-i18n="feat4Tag">
+              تصدير بنقرة واحدة
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE VISUAL CARD SHOWCASE -->
+    <section id="showcase" class="py-20 sm:py-28 bg-surface/60 border-y border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto space-y-4 mb-12">
+          <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-emerald-400" data-i18n="showcaseKicker">تجربة تفاعلية</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white" data-i18n="showcaseTitle">
+            شاهد كيف تتحول المنشورات إلى بطاقات تحليل بصرية
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base" data-i18n="showcaseSubtitle">
+            اختر أحد السيناريوهات التالية لمعاينة التحليل الفوري والبطاقة الجاهزة للمشاركة:
+          </p>
+        </div>
+
+        <!-- Scenario Selector Pills -->
+        <div class="flex flex-wrap items-center justify-center gap-3 mb-10">
+          <button type="button" data-scenario="outrage" class="scenario-btn px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-indigoAccent text-white shadow-glow-indigo transition-all cursor-pointer" data-i18n="scen1Btn">
+            1. منشور استثارة وغضب
+          </button>
+          <button type="button" data-scenario="hiddenAd" class="scenario-btn px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition-all cursor-pointer" data-i18n="scen2Btn">
+            2. إعلان مموّه بصيغة نصيحة
+          </button>
+          <button type="button" data-scenario="polarizing" class="scenario-btn px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition-all cursor-pointer" data-i18n="scen3Btn">
+            3. جدل تقني أحادي الزاوية
+          </button>
+        </div>
+
+        <!-- Interactive Split View: Original Post vs Visual Result Card -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch max-w-5xl mx-auto">
+          
+          <!-- Left/Start: Raw Social Post Input -->
+          <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 text-xs font-bold" data-i18n="rawPostLabel">المنشور الأصلي</span>
+                <span id="scenPlatform" class="text-xs font-mono text-indigo-400">Social Feed</span>
+              </div>
+              <div class="p-4 rounded-2xl bg-obsidian/90 border border-white/10">
+                <p id="scenRawText" class="text-sm sm:text-base text-slate-200 leading-relaxed"></p>
+              </div>
+              <div class="space-y-2">
+                <div class="text-xs font-bold text-slate-400" data-i18n="detectedTacticsLabel">الأساليب المرصودة تلقائياً:</div>
+                <div id="scenTags" class="flex flex-wrap gap-2"></div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span data-i18n="scanEngine">محرك PostDNA v2.4</span>
+              <span class="text-emerald-400 font-semibold" data-i18n="scanConfidence">دقة التحليل: 96%</span>
+            </div>
+          </div>
+
+          <!-- Right/End: Shareable Visual Output Card -->
+          <div class="lg:col-span-7">
+            <div id="visualResultCard" class="h-full rounded-3xl bg-gradient-to-br from-[#141A2E] via-[#101524] to-[#0B0E17] border border-indigoAccent/40 p-6 sm:p-8 shadow-glow-indigo flex flex-col justify-between space-y-6 relative overflow-hidden">
+              <!-- Decorative watermark -->
+              <div class="absolute -bottom-10 -end-10 w-44 h-44 rounded-full bg-indigoAccent/10 blur-2xl pointer-events-none"></div>
+
+              <!-- Card Header -->
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-lg bg-indigoAccent flex items-center justify-center text-white font-black text-sm">DNA</div>
+                  <div>
+                    <div class="text-sm font-extrabold text-white">PostDNA Report</div>
+                    <div id="scenDnaType" class="text-xs text-cyan-400 font-semibold"></div>
+                  </div>
+                </div>
+                <div class="px-3 py-1 rounded-xl bg-roseAccent/15 border border-roseAccent/30 text-rose-300 text-xs font-extrabold">
+                  <span data-i18n="manipulationScoreTitle">نسبة التلاعب:</span>
+                  <span id="scenScore" class="ms-1">89%</span>
+                </div>
+              </div>
+
+              <!-- Card Core Findings -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10 space-y-1.5">
+                  <div class="text-xs font-bold text-amber-400" data-i18n="cardIntentHeading">الحمض النووي والنية الحقيقية</div>
+                  <p id="scenIntentText" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+                </div>
+                <div class="p-4 rounded-2xl bg-cyanAccent/[0.07] border border-cyanAccent/25 space-y-1.5">
+                  <div class="text-xs font-bold text-cyan-300" data-i18n="cardBlindSpotHeading">الزاوية المخفية عن الخوارزمية</div>
+                  <p id="scenBlindSpotText" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+                </div>
+              </div>
+
+              <!-- Card Share Bar -->
+              <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <div class="text-xs text-slate-400 font-medium">postdna.app • Verified AI Visual Card</div>
+                <button type="button" onclick="copyShareSummary()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emeraldAccent hover:bg-emerald-500 text-obsidian text-xs sm:text-sm font-extrabold transition-all cursor-pointer">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                  </svg>
+                  <span data-i18n="copyCardBtn">نسخ ملخص البطاقة للمشاركة</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS SECTION -->
+    <section id="how-it-works" class="py-20 sm:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto space-y-3 mb-16">
+          <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-indigo-400" data-i18n="howKicker">خطوات بسيطة</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white" data-i18n="howTitle">كيف يعمل التطبيق في 3 خطوات؟</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Step 1 -->
+          <div class="glass-card rounded-3xl p-7 relative">
+            <div class="w-11 h-11 rounded-2xl bg-indigoAccent text-white font-black text-lg flex items-center justify-center mb-5 shadow-glow-indigo">1</div>
+            <h3 class="text-lg font-extrabold text-white mb-2" data-i18n="step1Title">شارك الرابط أو لقطة الشاشة</h3>
+            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="step1Desc">
+              انسخ رابط أي منشور أو ارفع لقطة شاشة له مباشرة من تطبيقات التواصل الاجتماعي إلى PostDNA.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="glass-card rounded-3xl p-7 relative">
+            <div class="w-11 h-11 rounded-2xl bg-cyanAccent text-obsidian font-black text-lg flex items-center justify-center mb-5 shadow-glow-cyan">2</div>
+            <h3 class="text-lg font-extrabold text-white mb-2" data-i18n="step2Title">الفحص العميق للحمض النووي</h3>
+            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="step2Desc">
+              يحلل الذكاء الاصطناعي النبرة العاطفية، أساليب التوجيه الخفي، والزوايا الناقصة التي لم تظهر لك.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="glass-card rounded-3xl p-7 relative">
+            <div class="w-11 h-11 rounded-2xl bg-emeraldAccent text-obsidian font-black text-lg flex items-center justify-center mb-5">3</div>
+            <h3 class="text-lg font-extrabold text-white mb-2" data-i18n="step3Title">صدّر وشارك البطاقة البصرية</h3>
+            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="step3Desc">
+              احصل على بطاقة بصرية عالية الدقة تلخص النتائج بوضوح، وشاركها مع جمهورك أو أصدقائك بنقرة واحدة.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL DOWNLOAD CTA BANNER -->
+    <section class="py-16 sm:py-24">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-[2.2rem] bg-gradient-to-r from-indigoAccent/25 via-violetAccent/20 to-cyanAccent/20 border border-white/15 p-8 sm:p-12 text-center space-y-6 relative overflow-hidden">
+          <h2 class="text-2xl sm:text-4xl font-black text-white" data-i18n="ctaBannerTitle">
+            لا تكتفِ بقراءة السطور.. اقرأ ما وراءها
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed" data-i18n="ctaBannerDesc">
+            حمّل تطبيق PostDNA الآن على iOS أو Android وابدأ بكشف التلاعب العاطفي والزوايا المخفية في كل منشور تصادفه.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+            <button type="button" onclick="openStoreToast('App Store')" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white text-obsidian hover:bg-slate-100 font-extrabold text-sm sm:text-base transition-all cursor-pointer">
+              App Store
+            </button>
+            <button type="button" onclick="openStoreToast('Google Play')" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-obsidian text-white border border-white/20 hover:bg-surfaceLight font-extrabold text-sm sm:text-base transition-all cursor-pointer">
+              Google Play
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER WITH MANDATORY APP STORE & GOOGLE PLAY LINKS (/privacy & /support) -->
+  <footer class="border-t border-white/10 bg-[#06080C] py-12 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-indigoAccent/20 border border-indigoAccent/40 flex items-center justify-center text-indigo-400 font-black text-xs">DNA</div>
+        <span class="text-sm font-bold text-slate-300">PostDNA © 2026</span>
+      </div>
+
+      <!-- Mandatory Store Review Links: Privacy Policy & Support -->
+      <div class="flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm font-semibold text-slate-400">
+        <button type="button" onclick="openLegalModal('privacy')" class="hover:text-white transition-colors cursor-pointer" data-i18n="footerPrivacy">
+          سياسة الخصوصية (Privacy Policy)
+        </button>
+        <button type="button" onclick="openLegalModal('support')" class="hover:text-white transition-colors cursor-pointer" data-i18n="footerSupport">
+          الدعم الفني والتواصل (Support)
+        </button>
+        <a href="mailto:support@postdna.app" class="text-cyan-400 hover:underline">support@postdna.app</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL FOR PRIVACY POLICY & SUPPORT (Store Submission Ready) -->
+  <div id="legalModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-xl rounded-3xl bg-surface border border-white/15 p-6 sm:p-8 shadow-2xl space-y-5 relative">
+      <div class="flex items-center justify-between border-b border-white/10 pb-4">
+        <h3 id="modalTitle" class="text-lg sm:text-xl font-extrabold text-white"></h3>
+        <button type="button" onclick="closeLegalModal()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center cursor-pointer">
+          ✕
+        </button>
+      </div>
+      <div id="modalBody" class="text-sm text-slate-300 leading-relaxed space-y-3 max-h-[60vh] overflow-y-auto"></div>
+      <div class="pt-2 flex justify-end">
+        <button type="button" onclick="closeLegalModal()" class="px-5 py-2.5 rounded-xl bg-indigoAccent text-white text-xs sm:text-sm font-bold cursor-pointer" data-i18n="modalClose">
+          إغلاق
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICATION TOAST (No alert() used) -->
+  <div id="toastBanner" class="fixed bottom-5 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 z-50 hidden items-center gap-3 px-5 py-3.5 rounded-2xl bg-surfaceLight border border-indigoAccent/50 text-white text-xs sm:text-sm font-bold shadow-2xl">
+    <span class="w-2.5 h-2.5 rounded-full bg-emeraldAccent"></span>
+    <span id="toastMessage"></span>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. BILINGUAL DICTIONARY (ARABIC & ENGLISH)
+    // ==========================================
+    const i18n = {
+      ar: {
+        brandTag: "الذكاء التحليلي للمحتوى",
+        navFeatures: "المميزات والخدمات",
+        navShowcase: "معاينة البطاقات",
+        navHowItWorks: "كيف يعمل",
+        navDownload: "تحميل التطبيق",
+        navCta: "احصل على التطبيق",
+        heroBadge: "مدعوم بالذكاء الاصطناعي لكشف ما وراء السطور",
+        heroTitleLine1: "اكتشف الحمض النووي لأي منشور..",
+        heroTitleLine2: "واكشف ما تحجبه الخوارزميات",
+        heroDescription: "تطبيق ذكي يمنح المستخدم القدرة على تحليل الحمض النووي لأي منشور، وكشف أساليب التلاعب العاطفي، والاطلاع على الزوايا المخفية التي تحجبها الخوارزميات، ثم مشاركة هذه النتائج كبطاقات بصرية احترافية.",
+        appStoreSub: "حمّله من",
+        googlePlaySub: "متوفر على",
+        tryWebCta: "جرّب التحليل الحي",
+        metric1: "مؤشر تلاعب نفسي",
+        metric2: "سرعة الفحص العميق",
+        metric3: "بطاقات مشاركة بصرية",
+        mockVerified: "مكتمل",
+        mockSource: "@viral_pulse • منشور رائج",
+        mockAlert: "⚠️ استثارة عاطفية",
+        mockPostText: "\"الجميع يخفي عنك الحقيقة الكاملة! إذا لم تشارك هذا الخبر الآن فستفوتك الفرصة الأخيرة قبل الحذف...\"",
+        mockGauge1Label: "مؤشر التلاعب العاطفي (FOMO / خوف)",
+        mockGauge2Label: "تحيّز الخوارزمية للانتشار السريع",
+        mockBlindSpotTitle: "الزاوية المخفية التي حجبتها الخوارزمية:",
+        mockBlindSpotDesc: "المنشور يقتطع السياق الإحصائي الرسمي ويركّز على الاستعجال لرفع التعليقات، متجاهلاً 3 مصادر مستقلة تنفي الادعاء.",
+        mockCardReady: "جاهز للتصدير كبطاقة بصرية",
+        mockShareBtn: "معاينة البطاقة",
+        featuresKicker: "قدرات التطبيق الأساسية",
+        featuresTitle: "أربع طبقات ذكية لفهم أي محتوى رقمي بوضوح تام",
+        featuresSubtitle: "بدلاً من التفاعل العفوي مع المنشورات المضللة أو المستفزة، يمنحك PostDNA رؤية تحليلية عميقة في ثوانٍ معدودة.",
+        feat1Title: "تحليل الحمض النووي للمنشور",
+        feat1Desc: "تفكيك بنية المنشور اللغوية والمنطقية لمعرفة الهدف الحقيقي وراء كتابته: هل هو إخباري، تسويقي خفي، أم مصمم لإثارة الجدل؟",
+        feat1Tag: "تشريح النية والسياق",
+        feat2Title: "كشف أساليب التلاعب العاطفي",
+        feat2Desc: "رصد دقيق للمغالطات المنطقية، والتهويل، واستغلال الخوف أو الغضب (Rage Bait) والتلاعب بالمشاعر لدفعك للتفاعل أو الشراء.",
+        feat2Tag: "حماية الوعي من الاستدراج",
+        feat3Title: "الزوايا المخفية عن الخوارزميات",
+        feat3Desc: "كسر فقاعة التصفح التي تحاصرك برأي واحد، وعرض الحقائق المفقودة، ووجهات النظر البديلة التي تحجبها خوارزميات المنصات.",
+        feat3Tag: "رؤية الصورة الكاملة 360°",
+        feat4Title: "بطاقات بصرية احترافية للمشاركة",
+        feat4Desc: "تحويل خلاصة التحليل إلى بطاقة تصميمية أنيقة وجاهزة للمشاركة الفورية في الردود أو القصص (Stories) لإثراء النقاش بالأدلة.",
+        feat4Tag: "تصدير بنقرة واحدة",
+        showcaseKicker: "تجربة تفاعلية",
+        showcaseTitle: "شاهد كيف تتحول المنشورات إلى بطاقات تحليل بصرية",
+        showcaseSubtitle: "اختر أحد السيناريوهات التالية لمعاينة التحليل الفوري والبطاقة الجاهزة للمشاركة:",
+        scen1Btn: "1. منشور استثارة وغضب",
+        scen2Btn: "2. إعلان مموّه بصيغة نصيحة",
+        scen3Btn: "3. جدل تقني أحادي الزاوية",
+        rawPostLabel: "المنشور الأصلي",
+        detectedTacticsLabel: "الأساليب المرصودة تلقائياً:",
+        scanEngine: "محرك PostDNA v2.4",
+        scanConfidence: "دقة التحليل: 96%",
+        manipulationScoreTitle: "نسبة التلاعب:",
+        cardIntentHeading: "الحمض النووي والنية الحقيقية",
+        cardBlindSpotHeading: "الزاوية المخفية عن الخوارزمية",
+        copyCardBtn: "نسخ ملخص البطاقة للمشاركة",
+        howKicker: "خطوات بسيطة",
+        howTitle: "كيف يعمل التطبيق في 3 خطوات؟",
+        step1Title: "شارك الرابط أو لقطة الشاشة",
+        step1Desc: "انسخ رابط أي منشور أو ارفع لقطة شاشة له مباشرة من تطبيقات التواصل الاجتماعي إلى PostDNA.",
+        step2Title: "الفحص العميق للحمض النووي",
+        step2Desc: "يحلل الذكاء الاصطناعي النبرة العاطفية، أساليب التوجيه الخفي، والزوايا الناقصة التي لم تظهر لك.",
+        step3Title: "صدّر وشارك البطاقة البصرية",
+        step3Desc: "احصل على بطاقة بصرية عالية الدقة تلخص النتائج بوضوح، وشاركها مع جمهورك أو أصدقائك بنقرة واحدة.",
+        ctaBannerTitle: "لا تكتفِ بقراءة السطور.. اقرأ ما وراءها",
+        ctaBannerDesc: "حمّل تطبيق PostDNA الآن على iOS أو Android وابدأ بكشف التلاعب العاطفي والزوايا المخفية في كل منشور تصادفه.",
+        footerPrivacy: "سياسة الخصوصية (Privacy Policy)",
+        footerSupport: "الدعم الفني والتواصل (Support)",
+        modalClose: "إغلاق",
+        toastStoreMsg: "سيتم توجيهك إلى صفحة التطبيق الرسمية على ",
+        toastCopiedMsg: "تم نسخ ملخص بطاقة التحليل بنجاح وجاهز للمشاركة!",
+        privacyTitle: "سياسة الخصوصية — تطبيق PostDNA",
+        privacyHtml: `
+          <p>نحن في <strong>PostDNA</strong> نلتزم بحماية خصوصية بياناتك بشكل كامل:</p>
+          <ul class="list-disc ps-5 space-y-2">
+            <li><strong>عدم بيع البيانات:</strong> لا نقوم ببيع أو مشاركة النصوص أو الروابط التي تقوم بتحليلها مع أي أطراف إعلانية.</li>
+            <li><strong>المعالجة الفورية:</strong> تتم معالجة النصوص ولقطات الشاشة لتوليد بطاقة التحليل البصرية دون ربطها بهويتك الشخصية.</li>
+            <li><strong>حذف البيانات:</strong> يمكنك حذف سجل بطاقاتك المحفوظة محلياً في أي وقت من داخل إعدادات التطبيق أو التواصل معنا.</li>
+          </ul>
+        `,
+        supportTitle: "الدعم الفني والتواصل — PostDNA",
+        supportHtml: `
+          <p>يسعد فريقنا بمساعدتك في أي استفسار تقني أو اقتراح لتطوير التطبيق:</p>
+          <div class="p-4 rounded-2xl bg-obsidian border border-white/10 space-y-2">
+            <div><strong>البريد الإلكتروني الرسمي للدعم:</strong> <span class="text-cyan-400">support@postdna.app</span></div>
+            <div><strong>وقت الاستجابة المتوقع:</strong> خلال 24 ساعة عمل.</div>
+          </div>
+          <p class="text-xs text-slate-400">مخصص لدعم مستخدمي iOS و Android والويب.</p>
+        `
+      },
+      en: {
+        brandTag: "AI Content Forensics",
+        navFeatures: "Features",
+        navShowcase: "Card Preview",
+        navHowItWorks: "How It Works",
+        navDownload: "Download",
+        navCta: "Get the App",
+        heroBadge: "AI-Powered Social Media Forensics",
+        heroTitleLine1: "Decode the DNA of Any Post..",
+        heroTitleLine2: "Expose What Algorithms Hide",
+        heroDescription: "An intelligent app that empowers you to analyze the DNA of any social post, expose emotional manipulation tactics, uncover blind spots hidden by algorithms, and share your findings as sleek visual cards.",
+        appStoreSub: "Download on the",
+        googlePlaySub: "Get it on",
+        tryWebCta: "Try Live Preview",
+        metric1: "Manipulation Signals",
+        metric2: "3 Sec Deep Scan",
+        metric3: "HD Visual Cards",
+        mockVerified: "Verified",
+        mockSource: "@viral_pulse • Trending Post",
+        mockAlert: "⚠️ Emotional Bait",
+        mockPostText: "\"Everyone is hiding the real truth from you! Share this right now before they delete it forever...\"",
+        mockGauge1Label: "Emotional Manipulation (Fear / FOMO)",
+        mockGauge2Label: "Algorithmic Outrage Amplification",
+        mockBlindSpotTitle: "Hidden Blind Spot Omitted by the Algorithm:",
+        mockBlindSpotDesc: "This post strips official statistical context and uses artificial urgency to farm replies, omitting 3 independent sources.",
+        mockCardReady: "Ready to export as visual card",
+        mockShareBtn: "Preview Card",
+        featuresKicker: "Core Capabilities",
+        featuresTitle: "Four Intelligent Layers to See Beyond the Feed",
+        featuresSubtitle: "Instead of reacting impulsively to misleading or polarizing posts, PostDNA gives you deep analytical clarity in seconds.",
+        feat1Title: "Post DNA Analysis",
+        feat1Desc: "Deconstruct linguistic and logical patterns to reveal the true intent behind any post—whether informative, covert marketing, or outrage farming.",
+        feat1Tag: "Intent & Context Forensics",
+        feat2Title: "Emotional Manipulation Detection",
+        feat2Desc: "Pinpoint logical fallacies, fear-mongering, rage bait, and psychological triggers engineered to hijack your attention.",
+        feat2Tag: "Cognitive Defense",
+        feat3Title: "Algorithmic Blind Spots",
+        feat3Desc: "Break out of single-perspective echo chambers by surfacing missing facts, counter-evidence, and angles suppressed by engagement algorithms.",
+        feat3Tag: "360° Unfiltered Context",
+        feat4Title: "Pro Shareable Visual Cards",
+        feat4Desc: "Transform your analysis into crisp, studio-grade visual cards ready to drop into replies or stories to elevate the conversation.",
+        feat4Tag: "One-Tap Card Export",
+        showcaseKicker: "Interactive Demo",
+        showcaseTitle: "See How Posts Transform into Visual Analysis Cards",
+        showcaseSubtitle: "Select a real-world post scenario below to inspect its DNA breakdown and shareable card:",
+        scen1Btn: "1. Outrage & Fear Bait",
+        scen2Btn: "2. Disguised Native Ad",
+        scen3Btn: "3. One-Sided Tech Debate",
+        rawPostLabel: "Original Social Post",
+        detectedTacticsLabel: "Detected Tactics:",
+        scanEngine: "PostDNA Engine v2.4",
+        scanConfidence: "Confidence: 96%",
+        manipulationScoreTitle: "Manipulation:",
+        cardIntentHeading: "Post DNA & True Intent",
+        cardBlindSpotHeading: "Algorithmic Blind Spot",
+        copyCardBtn: "Copy Card Summary to Share",
+        howKicker: "Simple Workflow",
+        howTitle: "How PostDNA Works in 3 Steps",
+        step1Title: "Share Link or Screenshot",
+        step1Desc: "Paste any post link or share a screenshot directly from your social feed into PostDNA.",
+        step2Title: "Deep AI DNA Scan",
+        step2Desc: "Our engine maps emotional triggers, hidden agendas, and missing context in real time.",
+        step3Title: "Export & Share Visual Card",
+        step3Desc: "Generate a clean visual summary card and share it anywhere with a single tap.",
+        ctaBannerTitle: "Don't Just Read the Feed—Decode It",
+        ctaBannerDesc: "Download PostDNA on iOS or Android today and uncover emotional manipulation and algorithmic blind spots in every post.",
+        footerPrivacy: "Privacy Policy",
+        footerSupport: "Support & Contact",
+        modalClose: "Close",
+        toastStoreMsg: "Redirecting to official listing on ",
+        toastCopiedMsg: "Visual card summary copied to clipboard!",
+        privacyTitle: "Privacy Policy — PostDNA App",
+        privacyHtml: `
+          <p>At <strong>PostDNA</strong>, we are committed to protecting your privacy:</p>
+          <ul class="list-disc ps-5 space-y-2">
+            <li><strong>No Data Selling:</strong> We never sell or share the posts or links you analyze with advertising networks.</li>
+            <li><strong>Ephemeral Processing:</strong> Text and screenshots are processed solely to generate your visual analysis card without tying them to your personal identity.</li>
+            <li><strong>Full Control:</strong> You can clear your locally saved analysis cards anytime inside the app settings or contact our support team.</li>
+          </ul>
+        `,
+        supportTitle: "Support & Contact — PostDNA",
+        supportHtml: `
+          <p>Our team is ready to assist you with technical support, feedback, or app inquiries:</p>
+          <div class="p-4 rounded-2xl bg-obsidian border border-white/10 space-y-2">
+            <div><strong>Official Support Email:</strong> <span class="text-cyan-400">support@postdna.app</span></div>
+            <div><strong>Typical Response Time:</strong> Within 24 business hours.</div>
+          </div>
+          <p class="text-xs text-slate-400">Dedicated support for iOS, Android, and Web users.</p>
+        `
+      }
+    };
+
+    // ==========================================
+    // 2. INTERACTIVE SCENARIOS DATA (AR & EN)
+    // ==========================================
+    const scenariosData = {
+      outrage: {
+        ar: {
+          platform: "X / Threads",
+          rawText: "«قرار جديد سيقضي تماماً على أصحاب المشاريع الصغيرة خلال أسابيع! لماذا يصمت الجميع عن هذه الكارثة؟ انشرها قبل فوات الأوان!»",
+          tags: ["تهويل لغوي", "استثارة الغضب", "تعميم مطلق"],
+          dnaType: "النمط: استقطاب عاطفي ورفع تفاعل",
+          score: "91%",
+          intent: "استخدام ألفاظ كارثية وأسئلة استنكارية لدفع القارئ لإعادة النشر بدافع الخوف دون التحقق من نص القرار.",
+          blindSpot: "النص الرسمي للقرار يتضمن فترة انتقالية 12 شهراً وإعفاءات كاملة للمنشآت متناهية الصغر لم يذكرها المنشور."
+        },
+        en: {
+          platform: "X / Threads",
+          rawText: "\"This new policy will completely wipe out small businesses in weeks! Why is everyone silent about this disaster? Repost before it's too late!\"",
+          tags: ["Catastrophizing", "Rage Bait", "False Urgency"],
+          dnaType: "DNA Type: Emotional Polarization",
+          score: "91%",
+          intent: "Uses catastrophic framing and rhetorical outrage to trigger impulsive reposts driven by fear rather than factual review.",
+          blindSpot: "The actual policy includes a 12-month grace period and full exemptions for micro-businesses—completely omitted here."
+        }
+      },
+      hiddenAd: {
+        ar: {
+          platform: "Instagram / TikTok",
+          rawText: "«بعد معاناة 5 سنوات جربت بالصدفة هذا المنتج المغمور وتغيرت حياتي 180 درجة في يومين فقط.. الرابط في البايو قبل نفاد الكمية!»",
+          tags: ["تسويق مقنّع", "ندرة مصطنعة", "مبالغة في النتائج"],
+          dnaType: "النمط: إعلان تجاري بصيغة تجربة شخصية",
+          score: "84%",
+          intent: "تقمص دور المستهلك العفوي لكسب الثقة، ثم خلق استعجال شرائي مصطنع عبر عبارة (قبل نفاد الكمية).",
+          blindSpot: "الحساب يروّج لرابط عمولة تابع (Affiliate) ولا توجد أي دراسات سريرية تدعم النتيجة خلال يومين."
+        },
+        en: {
+          platform: "Instagram / TikTok",
+          rawText: "\"After struggling for 5 years, I randomly stumbled upon this hidden gem and it changed my life in 48 hours... Link in bio before it sells out!\"",
+          tags: ["Covert Sponsorship", "Artificial Scarcity", "Exaggerated Claim"],
+          dnaType: "DNA Type: Disguised Native Ad",
+          score: "84%",
+          intent: "Mimics an organic personal breakthrough to bypass ad skepticism, paired with artificial scarcity to drive clicks.",
+          blindSpot: "The bio link uses an affiliate tracking code, and independent reviews show gradual—not 48-hour—results."
+        }
+      },
+      polarizing: {
+        ar: {
+          platform: "LinkedIn / X",
+          rawText: "«الذكاء الاصطناعي سيستبدل 90% من المبرمجين بنهاية العام الحالي، ومن لا يتفق مع هذا الواقع يعيش في الماضي.»",
+          tags: ["انحياز تأكيدي", "إقصاء الرأي الآخر", "تنبؤ غير مسند"],
+          dnaType: "النمط: جدل ثنائي حاد (أبيض أو أسود)",
+          score: "78%",
+          intent: "طرح رقم صادم دون مصدر مع وصم المخالفين بالجمود، وهو أسلوب مثالي لجمع مئات التعليقات الجدلية.",
+          blindSpot: "تغفل الخوارزمية الدراسات التي تُظهر أن الذكاء الاصطناعي يرفع إنتاجية الفرق الهندسية ويزيد الطلب على مراجعة الأنظمة."
+        },
+        en: {
+          platform: "LinkedIn / X",
+          rawText: "\"AI will replace 90% of software engineers by the end of this year. Anyone who disagrees is simply living in the past.\"",
+          tags: ["Confirmation Bias", "Dismissive Framing", "Unsourced Stat"],
+          dnaType: "DNA Type: Binary Controversy Hook",
+          score: "78%",
+          intent: "Drops an unsourced extreme statistic while dismissing counterarguments to maximize comment-section arguments.",
+          blindSpot: "Algorithms suppress nuanced labor data showing AI shifts engineering roles toward architecture and verification rather than 90% replacement."
+        }
+      }
+    };
+
+    // ==========================================
+    // 3. STATE & AUTOMATIC DEVICE LANGUAGE DETECTION
+    // ==========================================
+    let currentLang = 'ar';
+    let currentScenario = 'outrage';
+    let currentModalType = null;
+
+    function detectDeviceLanguage() {
+      try {
+        const navLang = (navigator.language || navigator.userLanguage || 'ar').toLowerCase();
+        return navLang.startsWith('ar') ? 'ar' : 'en';
+      } catch (e) {
+        return 'ar';
+      }
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const htmlEl = document.documentElement;
+      htmlEl.setAttribute('lang', lang);
+      htmlEl.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+      // Update toggle button text to show the OTHER language option
+      const toggleLabel = document.getElementById('langToggleLabel');
+      if (toggleLabel) {
+        toggleLabel.textContent = lang === 'ar' ? 'English' : 'العربية';
+      }
+
+      // Update all static translatable elements
+      const dict = i18n[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      // Re-render active scenario card in the new language
+      renderScenario(currentScenario);
+
+      // Update open modal if active
+      if (currentModalType) {
+        renderModalContent(currentModalType);
+      }
+    }
+
+    function renderScenario(scenarioKey) {
+      currentScenario = scenarioKey;
+      const data = scenariosData[scenarioKey][currentLang];
+
+      document.getElementById('scenPlatform').textContent = data.platform;
+      document.getElementById('scenRawText').textContent = data.rawText;
+      document.getElementById('scenDnaType').textContent = data.dnaType;
+      document.getElementById('scenScore').textContent = data.score;
+      document.getElementById('scenIntentText').textContent = data.intent;
+      document.getElementById('scenBlindSpotText').textContent = data.blindSpot;
+
+      // Render tags
+      const tagsContainer = document.getElementById('scenTags');
+      tagsContainer.innerHTML = '';
+      data.tags.forEach(tag => {
+        const span = document.createElement('span');
+        span.className = 'px-3 py-1 rounded-xl bg-roseAccent/10 border border-roseAccent/25 text-rose-300 text-xs font-semibold';
+        span.textContent = tag;
+        tagsContainer.appendChild(span);
+      });
+
+      // Highlight active scenario button
+      document.querySelectorAll('.scenario-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-scenario') === scenarioKey;
+        if (isActive) {
+          btn.className = 'scenario-btn px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-indigoAccent text-white shadow-glow-indigo transition-all cursor-pointer';
+        } else {
+          btn.className = 'scenario-btn px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition-all cursor-pointer';
+        }
+      });
+    }
+
+    // ==========================================
+    // 4. INTERACTIVE MODALS, TOASTS & CLIPBOARD
+    // ==========================================
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toastBanner');
+      const msgEl = document.getElementById('toastMessage');
+      msgEl.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3400);
+    }
+
+    function openStoreToast(storeName) {
+      showToast(i18n[currentLang].toastStoreMsg + storeName);
+    }
+
+    function copyShareSummary() {
+      const data = scenariosData[currentScenario][currentLang];
+      const summaryText = `PostDNA Analysis (${data.score})\n• ${data.dnaType}\n• ${data.intent}\n• Blind Spot: ${data.blindSpot}\n— Analyzed via PostDNA`;
+
+      const tempInput = document.createElement('textarea');
+      tempInput.value = summaryText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(i18n[currentLang].toastCopiedMsg);
+      } catch (e) {
+        showToast(i18n[currentLang].toastCopiedMsg);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function renderModalContent(type) {
+      const dict = i18n[currentLang];
+      const titleEl = document.getElementById('modalTitle');
+      const bodyEl = document.getElementById('modalBody');
+
+      if (type === 'privacy') {
+        titleEl.textContent = dict.privacyTitle;
+        bodyEl.innerHTML = dict.privacyHtml;
+      } else {
+        titleEl.textContent = dict.supportTitle;
+        bodyEl.innerHTML = dict.supportHtml;
+      }
+    }
+
+    function openLegalModal(type) {
+      currentModalType = type;
+      renderModalContent(type);
+      const modal = document.getElementById('legalModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLegalModal() {
+      currentModalType = null;
+      const modal = document.getElementById('legalModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ==========================================
+    // 5. INITIALIZATION
+    // ==========================================
+    document.addEventListener('DOMContentLoaded', () => {
+      // Detect browser/device language on initial load
+      const detectedLang = detectDeviceLanguage();
+      applyLanguage(detectedLang);
+
+      // Manual language toggle listener
+      document.getElementById('langToggleBtn').addEventListener('click', () => {
+        const nextLang = currentLang === 'ar' ? 'en' : 'ar';
+        applyLanguage(nextLang);
+      });
+
+      // Scenario selector buttons
+      document.querySelectorAll('.scenario-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          renderScenario(btn.getAttribute('data-scenario'));
+        });
+      });
+
+      // Close modal on backdrop click
+      document.getElementById('legalModal').addEventListener('click', (e) => {
+        if (e.target.id === 'legalModal') {
+          closeLegalModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+```
